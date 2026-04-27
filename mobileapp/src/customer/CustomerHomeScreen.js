@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { View, Text, StyleSheet, FlatList, TouchableOpacity, RefreshControl, ActivityIndicator, Image, Modal, Alert, ScrollView, Dimensions } from 'react-native';
+import { View, Text, StyleSheet, FlatList, TouchableOpacity, RefreshControl, ActivityIndicator, Image, Modal, Alert, ScrollView, Dimensions, Linking } from 'react-native';
 import { customerColors, customerSpacing } from './CustomerTheme';
 import CustomerHeader from './CustomerHeader';
 import CategoryDrawer from './CategoryDrawer';
@@ -8,6 +8,7 @@ import { useAuth } from '../context/AuthContext';
 import { useAuth as useClerkAuth } from '@clerk/clerk-expo';
 import * as ImagePicker from 'expo-image-picker';
 import { VENDOR_INVENTORY } from '../data/vendorInventory';
+import { Feather } from '@expo/vector-icons';
 
 const BANNER_SLIDES = [
   { id: '1', image: require('../../assets/photo1.png') },
@@ -62,7 +63,7 @@ const HeroCarousel = React.memo(function HeroCarousel() {
   );
 });
 
-export default function CustomerHomeScreen({ onOpenProduct, onOpenLogin }) {
+export default function CustomerHomeScreen({ onOpenProduct, onOpenLogin, onOpenIndustry, onOpenFixkore }) {
   const [query, setQuery] = useState('');
   const [debouncedQuery, setDebouncedQuery] = useState('');
   const [category, setCategory] = useState('All');
@@ -276,6 +277,8 @@ export default function CustomerHomeScreen({ onOpenProduct, onOpenLogin }) {
           await signOut();
           await clearSession();
         }}
+        onOpenIndustry={onOpenIndustry}
+        onOpenFixkore={onOpenFixkore}
       />
 
       <FlatList

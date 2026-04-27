@@ -15,6 +15,8 @@ import CustomerTypeListingsScreen from './CustomerTypeListingsScreen';
 import { useAuth } from '../context/AuthContext';
 import { getCustomerProfile } from './customerApi';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import Industry40Screen from '../screens/Industry40Screen';
+import FixkoreScreen from '../screens/FixkoreScreen';
 
 const TABS = [
   { key: 'home', label: 'Home', icon: 'home' },
@@ -34,6 +36,8 @@ export default function CustomerPortal({ onOpenLogin }) {
   const [supportOrder, setSupportOrder] = useState(null);
   const [profileGate, setProfileGate] = useState(false);
   const [profileChecking, setProfileChecking] = useState(false);
+  const [showIndustry, setShowIndustry] = useState(false);
+  const [showFixkore, setShowFixkore] = useState(false);
 
   async function refreshOrderBadge() {
     try {
@@ -79,6 +83,30 @@ export default function CustomerPortal({ onOpenLogin }) {
   useEffect(() => {
     checkProfile();
   }, [checkProfile]);
+
+  if (showIndustry) {
+    return (
+      <Industry40Screen 
+        onBack={() => setShowIndustry(false)}
+        onOpenFixkore={() => {
+          setShowIndustry(false);
+          setShowFixkore(true);
+        }}
+      />
+    );
+  }
+
+  if (showFixkore) {
+    return (
+      <FixkoreScreen 
+        onBack={() => setShowFixkore(false)}
+        onBackToIndustry={() => {
+          setShowFixkore(false);
+          setShowIndustry(true);
+        }}
+      />
+    );
+  }
 
   if (detailProduct) {
     if (detailProduct?.isType) {
@@ -145,6 +173,8 @@ export default function CustomerPortal({ onOpenLogin }) {
       <CustomerHomeScreen
         onOpenProduct={(product) => setDetailProduct(product)}
         onOpenLogin={onOpenLogin}
+        onOpenIndustry={() => setShowIndustry(true)}
+        onOpenFixkore={() => setShowFixkore(true)}
       />
     );
   } else if (tab === 'orders') {
